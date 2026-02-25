@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>All Check-Ins</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f3f4f6;
+      padding: 40px;
+      margin: 0;
+    }
+
+    h2 {
+      text-align: center;
+      color: #1e293b;
+      margin-bottom: 40px;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    ul li {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      font-size: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    ul li span {
+      font-weight: bold;
+      color: #3b82f6;
+    }
+
+    .back-link {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .back-link a {
+      text-decoration: none;
+      color: #3b82f6;
+      font-size: 18px;
+    }
+
+    .back-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>All Check-Ins</h2>
+
+  <ul>
+    {% for checkin in checkins %}
+      <li>
+        <span>{{ checkin.passenger }}</span> – Flight: {{ checkin.flight.flight_number }} to {{ checkin.flight.destination }} – Seat: {{ checkin.seat_number }}
+      </li>
+    {% endfor %}
+  </ul>
+
+  <div class="back-link">
+    <a href="{% url 'flight_list' %}">Back to Flight List</a>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Flights</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f1f5f9;
+      margin: 0;
+      padding: 40px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #1e293b;
+      margin-bottom: 30px;
+    }
+
+    .add-button {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 10px 18px;
+      background-color: #3b82f6;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .add-button:hover {
+      background-color: #2563eb;
+    }
+
+    .flight-list {
+      list-style: none;
+      padding: 0;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .flight-item {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .flight-details {
+      font-size: 16px;
+      color: #334155;
+    }
+
+    .actions a {
+      margin-left: 10px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .edit-btn {
+      background-color: #22c55e;
+      color: white;
+    }
+
+    .edit-btn:hover {
+      background-color: #16a34a;
+    }
+
+    .delete-btn {
+      background-color: #ef4444;
+      color: white;
+    }
+
+    .delete-btn:hover {
+      background-color: #dc2626;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Flights</h1>
+  <div style="text-align: center;">
+    <a href="{% url 'flight_create' %}" class="add-button">Add New Flight</a>
+  </div>
+
+  <ul class="flight-list">
+    {% for flight in flights %}
+      <li class="flight-item">
+        <div class="flight-details">
+          ✈️ {{ flight.flight_number }} to {{ flight.destination }}<br>
+          🕒 {{ flight.departure_time|date:"M d, Y - H:i" }}
+        </div>
+        <div class="actions">
+          <a href="{% url 'flight_edit' flight.pk %}" class="edit-btn">Edit</a>
+          <a href="{% url 'flight_delete' flight.pk %}" class="delete-btn">Delete</a>
+        </div>
+      </li>
+    {% empty %}
+      <li style="text-align: center; color: #64748b;">No flights available.</li>
+    {% endfor %}
+  </ul>
+
+</body>
+</html>

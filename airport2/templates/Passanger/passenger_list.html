@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>All Passengers</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f7fc;
+      padding: 40px;
+      margin: 0;
+    }
+
+    h2 {
+      text-align: center;
+      color: #1e293b;
+      margin-bottom: 30px;
+    }
+
+    a {
+      text-decoration: none;
+      color: #3b82f6;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .add-passenger-link {
+      display: block;
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #3b82f6;
+    }
+
+    .passenger-list {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .passenger-list ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    .passenger-list li {
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    .passenger-list li a {
+      color: #3b82f6;
+      text-decoration: none;
+    }
+
+    .passenger-list li a:hover {
+      text-decoration: underline;
+    }
+
+    .empty-message {
+      text-align: center;
+      color: #9ca3af;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>All Passengers</h2>
+
+  <a href="{% url 'passenger_add' %}" class="add-passenger-link">Add Passenger</a>
+
+  <div class="passenger-list">
+    <ul>
+      {% for passenger in passengers %}
+        <li>
+          {{ passenger }} –
+          <a href="{% url 'passenger_edit' passenger.pk %}">Edit</a> |
+          <a href="{% url 'passenger_delete' passenger.pk %}">Delete</a>
+        </li>
+      {% empty %}
+        <li class="empty-message">No passengers found.</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+</body>
+</html>
